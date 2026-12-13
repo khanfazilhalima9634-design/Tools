@@ -732,6 +732,75 @@ ar_ae: {
       });
     }
 
+// --- Salary Based Loan Eligibility Calculator ---
+
+function calculateSalaryLoan() {
+
+    const salary = Number(document.getElementById("monthlySalary").value);
+    const existingEMI = Number(document.getElementById("existingEMI").value);
+    const foir = Number(document.getElementById("salaryFOIR").value);
+    const annualRate = Number(document.getElementById("salaryInterest").value);
+    const years = Number(document.getElementById("salaryTenure").value);
+
+    const error = document.getElementById("salaryLoanError");
+
+    error.textContent = "";
+
+    // Validate inputs
+    if (
+        !Number.isFinite(salary) ||
+        !Number.isFinite(existingEMI) ||
+        !Number.isFinite(foir) ||
+        !Number.isFinite(annualRate) ||
+        !Number.isFinite(years) ||
+        salary <= 0 ||
+        existingEMI < 0 ||
+        existingEMI >= salary ||
+        foir <= 0 || foir > 100 ||
+        annualRate < 0 || annualRate > 100 ||
+        years <= 0 || years > 50
+    ) {
+        error.textContent = "Please enter valid values. Existing EMI must be lower than salary.";
+        return;
+    }
+
+    // Calculate available monthly EMI
+    const maxEMI = salary * foir / 100;
+    const availableEMI = Math.max(0, maxEMI - existingEMI);
+
+    // Loan calculation
+    const months = Math.round(years * 12);
+    const monthlyRate = annualRate / 1200;
+
+    let loanAmount;
+
+    if (monthlyRate === 0) {
+        loanAmount = availableEMI * months;
+    } else {
+        loanAmount = availableEMI *
+            (1 - Math.pow(1 + monthlyRate, -months)) /
+            monthlyRate;
+    }
+
+    const totalPayment = availableEMI * months;
+    const totalInterest = totalPayment - loanAmount;
+
+    // Get selected currency
+    const selectedCurrency = currencyEl.value;
+    const cur = currencies.find(c => c.code === selectedCurrency) || currencies[0];
+
+    // Display results
+    document.getElementById("salaryAvailableEMI").textContent =
+        formatMoney(availableEMI, cur.symbol);
+
+    document.getElementById("salaryEligibleAmount").textContent =
+        formatMoney(loanAmount, cur.symbol);
+
+    document.getElementById("salaryTotalInterest").textContent =
+        formatMoney(totalInterest, cur.symbol);
+
+}
+
     // Run init
     window.addEventListener("load", init);
 
