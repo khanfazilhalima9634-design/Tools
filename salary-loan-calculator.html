@@ -270,6 +270,73 @@ Calculate how much loan you may qualify for based on your monthly salary, existi
           </div>
 
         </div>
+        
+<!-- SALARY BASED LOAN ELIGIBILITY CALCULATOR -->
+
+<div class="card" style="margin-top:20px">
+
+<h2>How Much Loan Can I Get Based on My Salary?</h2>
+
+<p class="muted">
+Calculate your estimated loan eligibility using your monthly salary and existing EMIs.
+</p>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+
+<div>
+<label for="monthlySalary">Monthly Salary</label>
+<input type="number" id="monthlySalary" value="5000" min="0">
+</div>
+
+<div>
+<label for="existingEMI">Existing Monthly EMI</label>
+<input type="number" id="existingEMI" value="500" min="0">
+</div>
+
+<div>
+<label for="salaryFOIR">EMI to Income Ratio (%)</label>
+<input type="number" id="salaryFOIR" value="50" min="1" max="100">
+</div>
+
+<div>
+<label for="salaryInterest">Annual Interest Rate (%)</label>
+<input type="number" id="salaryInterest" value="10" min="0" max="100">
+</div>
+
+<div>
+<label for="salaryTenure">Loan Tenure (Years)</label>
+<input type="number" id="salaryTenure" value="5" min="1" max="50">
+</div>
+
+</div>
+
+<button type="button" onclick="calculateSalaryLoan()">
+Calculate Eligible Loan
+</button>
+
+<div id="salaryLoanError" style="color:red;margin-top:10px"></div>
+
+<div class="card" style="background:#ecfdf5;margin-top:15px">
+
+<p>Available Monthly EMI</p>
+<h3 id="salaryAvailableEMI">—</h3>
+
+<p>Estimated Eligible Loan Amount</p>
+<h2 id="salaryEligibleAmount">—</h2>
+
+<p>Total Interest</p>
+<h3 id="salaryTotalInterest">—</h3>
+
+</div>
+
+<p class="muted">
+This is an estimate, not a loan approval or guarantee. Actual eligibility depends on lender policies and your financial profile.
+</p>
+
+</div>
+
+<!-- END SALARY LOAN ELIGIBILITY CALCULATOR -->
+
 
         <!-- Ad Slot (Inline) - editable placeholders for AdSense -->
        <!-- Ad Slot 1 (Below results cards) -->
